@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepo Marketing Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{--black:#0a0a0a;--white:#f5f5f0;--blue:#1a5cff;--blue-dark:#0038c7;--gray:#888;--border:rgba(255,255,255,0.08);}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none;}
+#cursor{position:fixed;width:10px;height:10px;background:var(--blue);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(26,92,255,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+@media(max-width:768px){#cursor,#cursor-ring{display:none;}body{cursor:auto;}}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 4rem;border-bottom:1px solid var(--border);background:rgba(10,10,10,0.9);backdrop-filter:blur(14px);}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.12em;}
+.logo span{color:var(--blue);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:rgba(245,245,240,0.5);text-decoration:none;font-size:0.78rem;letter-spacing:0.07em;text-transform:uppercase;transition:color .2s;padding-bottom:2px;border-bottom:1px solid transparent;}
+.nav-links a.active,.nav-links a:hover{color:var(--white);border-bottom-color:var(--blue);}
+.nav-cta{background:var(--blue);color:var(--white);border:none;padding:0.6rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:500;cursor:pointer;letter-spacing:0.05em;text-transform:uppercase;transition:background .2s;}
+.nav-cta:hover{background:var(--blue-dark);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--white);}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--black);z-index:99;flex-direction:column;justify-content:center;align-items:center;gap:2.5rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:0.08em;color:var(--white);text-decoration:none;}
+.mobile-menu a:hover{color:var(--blue);}
+.mobile-close{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:var(--white);font-size:2rem;cursor:pointer;font-family:'Bebas Neue',sans-serif;}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4rem;padding-top:88px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;top:0;right:0;width:45%;height:100%;background:linear-gradient(135deg,#0a0a0a 0%,#0d1a3a 100%);z-index:0;}
+.hero-content{position:relative;z-index:1;max-width:680px;}
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;margin-bottom:2rem;opacity:0;animation:fadeUp .8s .2s forwards;}
+.hero-tag span{font-size:0.7rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);}
+.hero-tag::before{content:'';display:block;width:24px;height:1px;background:var(--blue);}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,9vw,8.5rem);line-height:0.9;letter-spacing:0.02em;opacity:0;animation:fadeUp .8s .4s forwards;}
+h1 em{font-style:normal;color:var(--blue);display:block;}
+.hero-sub{margin-top:2rem;font-size:1rem;color:rgba(245,245,240,0.5);line-height:1.8;max-width:480px;font-weight:300;opacity:0;animation:fadeUp .8s .6s forwards;}
+.hero-actions{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .8s forwards;}
+.btn-primary{background:var(--blue);color:var(--white);border:none;padding:0.9rem 2rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;cursor:pointer;letter-spacing:0.05em;text-transform:uppercase;transition:background .2s;}
+.btn-primary:hover{background:var(--blue-dark);}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.22);padding:0.9rem 2rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;cursor:pointer;letter-spacing:0.05em;text-transform:uppercase;transition:border-color .2s;}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.6);}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;z-index:2;opacity:0;animation:fadeUp .8s 1.2s forwards;}
+.hero-scroll span{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gray);}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--blue),transparent);animation:scrollLine 2s ease-in-out infinite;}
+@keyframes scrollLine{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.ticker-wrap{background:rgba(26,92,255,0.08);border-top:1px solid rgba(26,92,255,0.15);border-bottom:1px solid rgba(26,92,255,0.15);padding:.7rem 0;overflow:hidden;}
+.ticker-inner{display:flex;align-items:center;white-space:nowrap;animation:tickerMove 18s linear infinite;}
+.tick-item{display:flex;align-items:center;gap:.6rem;font-size:.75rem;color:rgba(245,245,240,.55);padding:0 2rem;}
+.tick-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;flex-shrink:0;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.1rem 0;overflow:hidden;}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 24s linear infinite;}
+.marquee-item{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.12em;color:rgba(255,255,255,0.28);padding:0 2.5rem;}
+.marquee-item.accent{color:var(--blue);}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.logo-bar{padding:3rem 4rem;border-bottom:1px solid var(--border);}
+.logo-bar-label{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.22);text-align:center;margin-bottom:2rem;}
+.logo-bar-row{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+.client-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.14em;color:rgba(255,255,255,0.15);transition:color .3s;}
+.client-logo:hover{color:rgba(255,255,255,0.5);}
+.section{padding:6rem 4rem;}
+.section-tag{font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:1rem;}
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,4.5vw,4rem);line-height:1;color:var(--white);}
+.section-header{margin-bottom:3.5rem;}
+.process-row{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);}
+.process-step{padding:2.2rem 2rem;border-right:1px solid var(--border);}
+.process-step:last-child{border-right:none;}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:rgba(255,255,255,.04);line-height:1;margin-bottom:.6rem;}
+.step-tag{display:inline-block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(26,92,255,.3);padding:2px 10px;margin-bottom:.8rem;}
+.step-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.05em;color:var(--white);margin-bottom:.5rem;}
+.step-desc{font-size:.8rem;color:rgba(255,255,255,.38);line-height:1.75;font-weight:300;}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);}
+.service-card{padding:2rem 1.6rem;border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background .3s;}
+.service-card:hover{background:rgba(26,92,255,.07);}
+.service-card:hover .svc-line{width:100%;}
+.service-card:last-child{border-right:none;}
+.svc-line{position:absolute;bottom:0;left:0;height:2px;width:0;background:var(--blue);transition:width .4s ease;}
+.service-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:rgba(255,255,255,.04);position:absolute;top:.6rem;right:.8rem;line-height:1;}
+.new-badge{display:inline-block;font-size:.6rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(26,92,255,.4);padding:2px 8px;margin-bottom:.7rem;}
+.sicon{width:28px;height:28px;margin-bottom:1rem;position:relative;}
+.sl{position:absolute;background:var(--blue);}
+.s1a{width:100%;height:2px;top:50%;}.s1b{width:2px;height:100%;left:50%;}
+.s2a{width:100%;height:2px;top:0;}.s2b{width:100%;height:2px;bottom:0;}.s2c{width:2px;height:100%;left:0;}
+.s3a{width:70%;height:2px;top:20%;}.s3b{width:100%;height:2px;top:45%;}.s3c{width:55%;height:2px;top:70%;}
+.s4a{width:100%;height:2px;top:0;}.s4b{width:100%;height:2px;bottom:0;}.s4c{width:2px;height:100%;left:0;}.s4d{width:2px;height:100%;right:0;}
+.service-card.featured-svc{background:rgba(26,92,255,.06);}
+.service-title{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.05em;color:var(--white);margin-bottom:.5rem;}
+.service-desc{font-size:.78rem;color:rgba(255,255,255,.38);line-height:1.75;font-weight:300;}
+.service-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;}
+.stag{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(26,92,255,.8);background:rgba(26,92,255,.1);padding:3px 8px;}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.work-item{position:relative;overflow:hidden;aspect-ratio:16/9;}
+.work-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform .5s ease;}
+.work-item:hover .work-bg{transform:scale(1.05);}
+.work-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.92) 0%,transparent 60%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:1.5rem;}
+.work-item:hover .work-overlay{opacity:1;}
+.work-label{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.06em;}
+.work-sub{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-top:.2rem;}
+.bg1{background:linear-gradient(135deg,#0d1a3a,#1a3a8a);}.bg2{background:linear-gradient(135deg,#1a1a1a,#2a2a2a);}.bg3{background:linear-gradient(135deg,#0a1528,#0038c7);}.bg4{background:linear-gradient(135deg,#111,#0d1a3a);}
+.work-placeholder{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.1em;color:rgba(255,255,255,.07);}
+.expect-section{background:var(--white);padding:6rem 4rem;}
+.expect-section .section-tag{color:var(--blue);}
+.expect-section h2{color:#0a0a0a;}
+.expect-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:3.5rem;}
+.expect-card{background:var(--black);padding:2.5rem 2.2rem;position:relative;overflow:hidden;transition:background .3s;}
+.expect-card:hover{background:#0f0f0f;}
+.expect-card:hover .expect-line{width:100%;}
+.expect-line{position:absolute;bottom:0;left:0;height:2px;width:0;background:var(--blue);transition:width .5s ease;}
+.expect-month{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:rgba(26,92,255,.1);line-height:1;margin-bottom:1rem;}
+.expect-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.05em;color:var(--white);margin-bottom:.8rem;}
+.expect-desc{font-size:.82rem;color:rgba(245,245,240,.5);line-height:1.85;font-weight:300;margin-bottom:1.5rem;}
+.expect-bullets{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.expect-bullets li{font-size:.75rem;color:rgba(245,245,240,.45);display:flex;align-items:flex-start;gap:.6rem;font-weight:300;}
+.expect-bullets li::before{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--blue);margin-top:.45rem;flex-shrink:0;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-text{font-size:.88rem;color:rgba(245,245,240,.5);line-height:1.85;font-weight:300;margin-top:1.2rem;}
+.founder-card{border:1px solid var(--border);padding:2.5rem;display:flex;flex-direction:column;align-items:flex-start;gap:1.2rem;transition:border-color .3s;max-width:340px;}
+.founder-card:hover{border-color:rgba(26,92,255,.4);}
+.founder-avatar{width:72px;height:72px;border-radius:50%;background:rgba(26,92,255,.12);border:1px solid rgba(26,92,255,.3);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--blue);}
+.founder-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.06em;color:var(--white);line-height:1;}
+.founder-title{font-size:.75rem;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem;}
+.founder-divider{width:100%;height:1px;background:var(--border);}
+.founder-tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.founder-tag{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,245,240,.5);background:rgba(255,255,255,.05);border:1px solid var(--border);padding:4px 10px;}
+.faq-list{margin-top:3rem;border-top:1px solid var(--border);}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{width:100%;background:none;border:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.88rem;text-align:left;padding:1.4rem 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+.faq-icon{width:18px;height:18px;flex-shrink:0;position:relative;margin-left:1rem;}
+.faq-icon::before,.faq-icon::after{content:'';position:absolute;background:var(--blue);transition:transform .3s,opacity .3s;}
+.faq-icon::before{width:100%;height:1px;top:50%;left:0;}
+.faq-icon::after{width:1px;height:100%;top:0;left:50%;}
+.faq-item.open .faq-icon::after{transform:rotate(90deg);opacity:0;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.faq-a p{font-size:.82rem;color:rgba(245,245,240,.45);line-height:1.8;font-weight:300;padding-bottom:1.4rem;}
+.faq-item.open .faq-a{max-height:220px;}
+.contact-section{padding:6rem 4rem;border-top:1px solid var(--border);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:start;margin-top:3.5rem;}
+.contact-info h3{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--white);line-height:1.05;margin-bottom:1.5rem;}
+.contact-detail{display:flex;gap:.7rem;margin-bottom:1.1rem;}
+.contact-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:.5rem;flex-shrink:0;}
+.contact-detail p{font-size:.82rem;color:rgba(245,245,240,.45);line-height:1.6;font-weight:300;}
+.contact-detail strong{color:var(--white);display:block;font-size:.78rem;font-weight:500;margin-bottom:.1rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-group{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem;}
+.form-group label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--white);font-family:'DM Sans',sans-serif;font-size:.85rem;padding:.72rem 1rem;outline:none;transition:border-color .2s;cursor:text;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(26,92,255,.6);}
+.form-group textarea{resize:vertical;min-height:100px;}
+.form-group select{cursor:pointer;}
+.form-group select option{background:var(--black);}
+.form-submit{width:100%;background:var(--blue);color:var(--white);border:none;padding:.95rem;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;transition:background .2s;margin-top:.5rem;}
+.form-submit:hover{background:var(--blue-dark);}
+.form-success{display:none;text-align:center;padding:3rem;border:1px solid rgba(26,92,255,.25);background:rgba(26,92,255,.05);}
+.form-success .check{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--blue);margin-bottom:.5rem;}
+.form-success p{font-size:.85rem;color:rgba(245,245,240,.5);line-height:1.7;}
+.cta-strip{background:var(--blue);padding:4.5rem 4rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;}
+.cta-strip h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,3.5vw,3rem);color:var(--white);max-width:500px;line-height:1.05;}
+.btn-white{background:var(--white);color:var(--black);border:none;padding:1rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;transition:opacity .2s;white-space:nowrap;}
+.btn-white:hover{opacity:.88;}
+footer{background:var(--black);border-top:1px solid var(--border);padding:3.5rem 4rem 2.5rem;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--border);}
+.footer-brand .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.12em;margin-bottom:.8rem;}
+.footer-brand .footer-logo span{color:var(--blue);}
+.footer-tagline{font-size:.78rem;color:rgba(255,255,255,.35);line-height:1.7;font-weight:300;max-width:220px;}
+.footer-col-title{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.2rem;}
+.footer-col-links{list-style:none;display:flex;flex-direction:column;gap:.7rem;}
+.footer-col-links a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;transition:color .2s;}
+.footer-col-links a:hover{color:var(--white);}
+.footer-social{display:flex;gap:.8rem;margin-top:1.5rem;}
+.social-btn{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:rgba(255,255,255,.4);text-decoration:none;transition:all .2s;font-family:'Bebas Neue',sans-serif;}
+.social-btn:hover{border-color:var(--blue);color:var(--blue);}
+.newsletter-row{display:flex;gap:.5rem;margin-top:.8rem;}
+.newsletter-input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--white);font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.6rem .9rem;outline:none;transition:border-color .2s;cursor:text;}
+.newsletter-input:focus{border-color:rgba(26,92,255,.5);}
+.newsletter-btn{background:var(--blue);color:var(--white);border:none;padding:.6rem 1rem;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;cursor:pointer;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.8rem;flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:.7rem;color:rgba(255,255,255,.2);}
+.footer-legal{display:flex;gap:1.5rem;}
+.footer-legal a{font-size:.7rem;color:rgba(255,255,255,.2);text-decoration:none;transition:color .2s;}
+.footer-legal a:hover{color:rgba(255,255,255,.5);}
+#float-cta{position:fixed;bottom:2rem;right:2rem;z-index:50;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s;pointer-events:none;}
+#float-cta.visible{opacity:1;transform:translateY(0);pointer-events:auto;}
+.float-btn{background:var(--blue);color:var(--white);border:none;padding:.8rem 1.5rem;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem;box-shadow:0 4px 24px rgba(26,92,255,.35);transition:background .2s;}
+.float-btn:hover{background:var(--blue-dark);}
+.float-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 2s ease-in-out infinite;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  body{cursor:auto;}
+  .hero{padding:1.5rem;padding-top:80px;min-height:auto;}
+  .hero-bg{display:none;}
+  .logo-bar,.section,.contact-section,.expect-section{padding:4rem 1.5rem;}
+  .ticker-wrap{padding:.7rem 0;}
+  .process-row{grid-template-columns:1fr;}
+  .process-step{border-right:none;border-bottom:1px solid var(--border);}
+  .process-step:last-child{border-bottom:none;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .service-card:nth-child(2){border-right:none;}
+  .work-grid{grid-template-columns:1fr;}
+  .expect-grid{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .cta-strip{flex-direction:column;text-align:center;padding:3.5rem 1.5rem;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .logo-bar-row{justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<div id="float-cta">
+  <button class="float-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+    <span class="float-dot"></span>Book a Free Call
+  </button>
+</div>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" id="mobile-close">&#10005;</button>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#work" onclick="closeMobile()">Work</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<nav id="main-nav">
+  <div class="logo">NEPO<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
+  <button class="hamburger" id="hamburger" onclick="document.getElementById('mobile-menu').classList.add('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><span>Marketing That Moves</span></div>
+    <h1>WE DON'T <em>FOLLOW</em> TRENDS.</h1>
+    <p class="hero-sub">Nepo is a full-service marketing agency built for brands that refuse to blend in. We build campaigns that dominate markets and demand attention.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start a Project</button>
+      <button class="btn-ghost" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">See Our Work</button>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <div class="tick-item"><span class="tick-dot"></span>Strategy delivered in 2 weeks &mdash; not 2 months</div>
+    <div class="tick-item"><span class="tick-dot"></span>Direct access to your strategist, always</div>
+    <div class="tick-item"><span class="tick-dot"></span>No long-term contracts &mdash; cancel anytime</div>
+    <div class="tick-item"><span class="tick-dot"></span>Clear reporting &mdash; you always know what's working</div>
+    <div class="tick-item"><span class="tick-dot"></span>Built for brands serious about growth</div>
+    <div class="tick-item"><span class="tick-dot"></span>Strategy delivered in 2 weeks &mdash; not 2 months</div>
+    <div class="tick-item"><span class="tick-dot"></span>Direct access to your strategist, always</div>
+    <div class="tick-item"><span class="tick-dot"></span>No long-term contracts &mdash; cancel anytime</div>
+    <div class="tick-item"><span class="tick-dot"></span>Clear reporting &mdash; you always know what's working</div>
+    <div class="tick-item"><span class="tick-dot"></span>Built for brands serious about growth</div>
+  </div>
+</div>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Brand Strategy</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Paid Media</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Social Strategy</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">SEO &amp; Growth</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Content Direction</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Website Creation</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Email Marketing</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Analytics &amp; CRO</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Brand Strategy</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Paid Media</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Social Strategy</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">SEO &amp; Growth</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Content Direction</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Website Creation</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Email Marketing</span><span class="marquee-item accent">&#10022;</span>
+    <span class="marquee-item">Analytics &amp; CRO</span><span class="marquee-item accent">&#10022;</span>
+  </div>
+</div>
+
+<div class="logo-bar reveal">
+  <div class="logo-bar-label">Built for ambitious brands across every industry</div>
+  <div class="logo-bar-row">
+    <div class="client-logo">E-COMMERCE</div>
+    <div class="client-logo">FINTECH</div>
+    <div class="client-logo">HEALTH &amp; WELLNESS</div>
+    <div class="client-logo">B2B SAAS</div>
+    <div class="client-logo">CONSUMER GOODS</div>
+    <div class="client-logo">STARTUPS</div>
+  </div>
+</div>
+
+<section class="section reveal" id="process">
+  <div class="section-header">
+    <div class="section-tag">How We Work</div>
+    <h2>THREE STEPS TO<br>DOMINATION</h2>
+  </div>
+  <div class="process-row">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-tag">Week 1&ndash;2</div>
+      <div class="step-title">Discover</div>
+      <p class="step-desc">We audit your brand, dissect competitors, and map your audience. No assumptions &mdash; just data, insight, and a clear picture of where the opportunity lies.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-tag">Week 3&ndash;6</div>
+      <div class="step-title">Build</div>
+      <p class="step-desc">Strategy becomes execution. Campaigns, systems, and frameworks &mdash; all built to your brand and optimized before launch.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-tag">Week 7+</div>
+      <div class="step-title">Scale</div>
+      <p class="step-desc">We launch, measure, and relentlessly optimize. What works gets more budget. What doesn't gets cut. We push until the numbers speak for themselves.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="services" style="padding-top:0;">
+  <div class="section-header">
+    <div class="section-tag">What We Do</div>
+    <h2>BUILT TO<br>PERFORM</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="svc-line"></div><div class="service-num">01</div>
+      <div class="sicon"><div class="sl s1a"></div><div class="sl s1b"></div></div>
+      <div class="service-title">Brand Strategy</div>
+      <p class="service-desc">Identity systems, messaging, and market positioning built to outlast trends and outmaneuver competitors.</p>
+      <div class="service-tags"><span class="stag">Positioning</span><span class="stag">Messaging</span><span class="stag">Identity</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-line"></div><div class="service-num">02</div>
+      <div class="sicon"><div class="sl s2a"></div><div class="sl s2b"></div><div class="sl s2c"></div></div>
+      <div class="service-title">Paid Media &amp; Growth</div>
+      <p class="service-desc">Data-driven campaigns across Google, Meta, and TikTok. We test, optimize, and scale until results speak.</p>
+      <div class="service-tags"><span class="stag">Google Ads</span><span class="stag">Meta</span><span class="stag">TikTok</span></div>
+    </div>
+    <div class="service-card featured-svc">
+      <div class="svc-line"></div><div class="service-num">03</div>
+      <div class="sicon"><div class="sl s3a"></div><div class="sl s3b"></div><div class="sl s3c"></div></div>
+      <div class="service-title">Social Media Strategy</div>
+      <p class="service-desc">We build the blueprint your team executes &mdash; content pillars, posting cadence, caption frameworks, and hashtag systems so every post has a purpose.</p>
+      <div class="service-tags"><span class="stag">Content Pillars</span><span class="stag">Playbooks</span><span class="stag">Growth Tactics</span></div>
+    </div>
+    <div class="service-card featured-svc">
+      <div class="svc-line"></div><div class="service-num">04</div>
+      <div class="new-badge">New</div>
+      <div class="sicon"><div class="sl s4a"></div><div class="sl s4b"></div><div class="sl s4c"></div><div class="sl s4d"></div></div>
+      <div class="service-title">Website Creation</div>
+      <p class="service-desc">High-converting, visually striking sites built to turn visitors into clients. Fast, bold, effective.</p>
+      <div class="service-tags"><span class="stag">Design</span><span class="stag">Development</span><span class="stag">CRO</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="work" style="padding-top:0;">
+  <div class="section-header">
+    <div class="section-tag">Selected Work</div>
+    <h2>RESULTS<br>WE'RE PROUD OF</h2>
+  </div>
+  <div class="work-grid">
+    <div class="work-item"><div class="work-bg bg1"><div class="work-placeholder">YOUR BRAND HERE</div></div><div class="work-overlay"><div><div class="work-label">Case Study 01</div><div class="work-sub">Coming Soon</div></div></div></div>
+    <div class="work-item"><div class="work-bg bg2"><div class="work-placeholder">YOUR BRAND HERE</div></div><div class="work-overlay"><div><div class="work-label">Case Study 02</div><div class="work-sub">Coming Soon</div></div></div></div>
+    <div class="work-item"><div class="work-bg bg3"><div class="work-placeholder">YOUR BRAND HERE</div></div><div class="work-overlay"><div><div class="work-label">Case Study 03</div><div class="work-sub">Coming Soon</div></div></div></div>
+    <div class="work-item"><div class="work-bg bg4"><div class="work-placeholder">YOUR BRAND HERE</div></div><div class="work-overlay"><div><div class="work-label">Case Study 04</div><div class="work-sub">Coming Soon</div></div></div></div>
+  </div>
+</section>
+
+<section class="expect-section reveal" id="expectations">
+  <div class="section-tag">No Surprises</div>
+  <h2 style="color:#0a0a0a;">HERE'S EXACTLY WHAT<br>WORKING WITH US LOOKS LIKE</h2>
+  <div class="expect-grid">
+    <div class="expect-card">
+      <div class="expect-line"></div>
+      <div class="expect-month">30</div>
+      <div class="expect-title">Days 1&ndash;30: Foundation</div>
+      <p class="expect-desc">We move fast. In your first month you'll have a clear strategy, a brand direction, and your first campaigns live &mdash; not still in planning.</p>
+      <ul class="expect-bullets">
+        <li>Deep-dive brand &amp; competitor audit</li>
+        <li>Strategy deck delivered in week 2</li>
+        <li>First campaigns or assets launched</li>
+        <li>Baseline metrics established</li>
+      </ul>
+    </div>
+    <div class="expect-card">
+      <div class="expect-line"></div>
+      <div class="expect-month">60</div>
+      <div class="expect-title">Days 31&ndash;60: Momentum</div>
+      <p class="expect-desc">You'll start seeing real signal. What's working gets doubled down on. What isn't gets cut or iterated &mdash; fast. Weekly calls keep you in the loop on everything.</p>
+      <ul class="expect-bullets">
+        <li>Weekly performance reporting</li>
+        <li>Active campaign optimization</li>
+        <li>Content systems running smoothly</li>
+        <li>First measurable results visible</li>
+      </ul>
+    </div>
+    <div class="expect-card">
+      <div class="expect-line"></div>
+      <div class="expect-month">90</div>
+      <div class="expect-title">Days 61&ndash;90: Scale</div>
+      <p class="expect-desc">By month three, you have a proven playbook. We scale what's working, increase efficiency, and build a foundation that compounds over time.</p>
+      <ul class="expect-bullets">
+        <li>Scaled ad spend on proven channels</li>
+        <li>Full social strategy handed to your team</li>
+        <li>Conversion rate optimizations live</li>
+        <li>90-day review &amp; roadmap for next quarter</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-tag">Who We Are</div>
+      <h2>ONE STRATEGIST.<br>FULL FOCUS<br>ON YOUR BRAND.</h2>
+      <p class="about-text">Nepo isn't a bloated agency with layers of account managers passing your work down the chain. It's one senior strategist &mdash; Carter Cox &mdash; handling everything personally, from brand strategy to paid media to web builds.</p>
+      <p class="about-text">You get direct access, undivided attention, and work that's actually done by the person you hired. No handoffs. No juniors. No surprises.</p>
+    </div>
+    <div>
+      <div class="founder-card">
+        <div class="founder-avatar">CC</div>
+        <div>
+          <div class="founder-name">Carter Cox</div>
+          <div class="founder-title">Founder &amp; Chief Marketing Strategist</div>
+        </div>
+        <div class="founder-divider"></div>
+        <div class="founder-tags">
+          <span class="founder-tag">Brand Strategy</span>
+          <span class="founder-tag">Paid Media</span>
+          <span class="founder-tag">Social Strategy</span>
+          <span class="founder-tag">Web Design</span>
+          <span class="founder-tag">CRO</span>
+          <span class="founder-tag">Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" style="padding-top:0;">
+  <div class="section-header">
+    <div class="section-tag">Got Questions</div>
+    <h2>THINGS PEOPLE<br>ALWAYS ASK</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q">What does your social media strategy service actually include?<span class="faq-icon"></span></button><div class="faq-a"><p>We build the complete playbook &mdash; platform strategy, content pillars, posting schedules, caption frameworks, hashtag systems, and growth tactics. You or your team handle the actual posting and filming. We give you the exact system so every piece of content has a purpose and nothing is guesswork.</p></div></div>
+    <div class="faq-item"><button class="faq-q">How much does it cost to work with Nepo?<span class="faq-icon"></span></button><div class="faq-a"><p>Every engagement is scoped to your actual needs &mdash; we don't do one-size-fits-all packages. Book a free strategy call and we'll give you a straight number based on your goals, channels, and timeline.</p></div></div>
+    <div class="faq-item"><button class="faq-q">How long until I see results?<span class="faq-icon"></span></button><div class="faq-a"><p>Most clients see measurable movement within 30 days. Meaningful revenue impact typically shows in months 2&ndash;3. We set realistic expectations from day one &mdash; no inflated promises.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Do you work with startups or only established brands?<span class="faq-icon"></span></button><div class="faq-a"><p>Both. We've launched brands from zero and scaled companies doing $10M+. What matters more than size is ambition &mdash; if you're serious about growth, we want to talk.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Are there long-term contracts?<span class="faq-icon"></span></button><div class="faq-a"><p>No. We work month-to-month. We believe in earning your business every single month &mdash; not locking you in. Most clients stay because results keep improving, not because they have to.</p></div></div>
+  </div>
+</section>
+
+<section class="contact-section reveal" id="contact">
+  <div class="section-tag">Let's Talk</div>
+  <h2>START SOMETHING<br>THAT MATTERS</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>WE'D LOVE TO HEAR ABOUT YOUR BRAND.</h3>
+      <div class="contact-detail"><div class="contact-dot"></div><div><strong>Email</strong><p>nepomarketingagency@gmail.com</p></div></div>
+      <div class="contact-detail"><div class="contact-dot"></div><div><strong>Based In</strong><p>Las Vegas, NV &mdash; working with brands worldwide</p></div></div>
+      <div class="contact-detail"><div class="contact-dot"></div><div><strong>Response Time</strong><p>We reply within 24 hours, usually much faster.</p></div></div>
+      <div class="contact-detail"><div class="contact-dot"></div><div><strong>No contracts.</strong><p>Month-to-month. Cancel anytime.</p></div></div>
+    </div>
+    <div>
+      <div id="contact-form">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Alex"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Rivera"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="alex@yourbrand.com"></div>
+        <div class="form-group"><label>What do you need help with?</label>
+          <select><option value="">Select a service...</option><option>Brand Strategy</option><option>Paid Media &amp; Growth</option><option>Website Creation</option><option>Multiple Services</option></select>
+        </div>
+        <div class="form-group"><label>Tell us about your project</label><textarea placeholder="What are you working on? What's the goal?"></textarea></div>
+        <button class="form-submit" id="submit-btn">Send Message &rarr;</button>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="check">&#10003;</div>
+        <p>Message received. Carter will be in touch within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <h2>READY TO STOP BEING INVISIBLE?</h2>
+  <button class="btn-white" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Strategy Call</button>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">NEPO<span>.</span></div>
+      <p class="footer-tagline">Marketing that moves. Results that matter. No fluff, no long contracts.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="#">in</a>
+        <a class="social-btn" href="#">ig</a>
+        <a class="social-btn" href="#">tw</a>
+        <a class="social-btn" href="#">yt</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-col-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Stay in the loop</div>
+      <p style="font-size:.75rem;color:rgba(255,255,255,.3);margin-bottom:.8rem;font-weight:300;line-height:1.6;">Marketing tips, case studies, and insights &mdash; no spam.</p>
+      <div class="newsletter-row">
+        <input class="newsletter-input" type="email" placeholder="your@email.com">
+        <button class="newsletter-btn">Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2026 Nepo Marketing Agency. All rights reserved.</div>
+    <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div>
+  </div>
+</footer>
+
+<script>
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('button,a,.work-item,.service-card,.founder-card,.expect-card').forEach(function(el){
+  el.addEventListener('mouseenter',function(){cursor.style.width='18px';cursor.style.height='18px';ring.style.width='52px';ring.style.height='52px';});
+  el.addEventListener('mouseleave',function(){cursor.style.width='10px';cursor.style.height='10px';ring.style.width='36px';ring.style.height='36px';});
+});
+function closeMobile(){document.getElementById('mobile-menu').classList.remove('open');}
+document.getElementById('mobile-close').addEventListener('click',closeMobile);
+var navLinks=document.querySelectorAll('.nav-links a');
+var sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',function(){
+  var cur='';
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-130)cur=s.id;});
+  navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+  var fc=document.getElementById('float-cta');
+  var contact=document.getElementById('contact');
+  if(window.scrollY>window.innerHeight*.6&&!(contact&&window.scrollY+window.innerHeight>=contact.offsetTop+100)){fc.classList.add('visible');}else{fc.classList.remove('visible');}
+});
+var reveals=document.querySelectorAll('.reveal');
+var ro=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+reveals.forEach(function(el){ro.observe(el);});
+document.querySelectorAll('.faq-q').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var item=btn.parentElement,wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+document.getElementById('submit-btn').addEventListener('click',function(){
+  document.getElementById('contact-form').style.display='none';
+  document.getElementById('form-success').style.display='block';
+});
+</script>
+</body>
+</html>
